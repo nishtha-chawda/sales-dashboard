@@ -1,0 +1,35 @@
+table CountryRegion
+	lineageTag: 187d7b65-2e8a-488e-9ba4-b8969ad2b763
+
+	column Region
+		dataType: string
+		lineageTag: d7bcb878-579f-4471-81bd-c4cfd06ceca5
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: cd3e47b4-9571-4f57-9924-87ff7bf4ef78
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CountryRegion = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Admin\OneDrive\Documents\Sanofi\Round 1 Data 29.xlsx"), null, true),
+				    CountryRegion_Sheet = Source{[Item="CountryRegion",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(CountryRegion_Sheet,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"Region", type text}, {"Country", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

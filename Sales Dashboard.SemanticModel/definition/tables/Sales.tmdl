@@ -1,0 +1,97 @@
+table Sales
+	lineageTag: fc862e81-a087-43ed-ba41-7cb9143ada10
+
+	column Country
+		dataType: string
+		lineageTag: 90c418cf-f606-42c9-bbe8-567292c88327
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: f1f8b334-d20f-4c0f-a5b5-36ea35773c8f
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 72e4a621-9a74-4854-a408-48c5f5e67053
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 662d0cdf-37f2-49d9-bc54-02859a8947bb
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Purchase type'
+		dataType: string
+		lineageTag: cf7a8a01-1737-4953-96e5-73891310a674
+		summarizeBy: none
+		sourceColumn: Purchase type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Price
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 2c660582-b6b1-49e6-a35d-3606f4da35a3
+		summarizeBy: sum
+		sourceColumn: Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 762c9255-df5a-4e76-8720-e6936bfb1d51
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction status'
+		dataType: string
+		lineageTag: 42df0d40-8c03-470a-b602-39ba63cba518
+		summarizeBy: none
+		sourceColumn: Transaction status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Sales' = Sales[Price]*Sales[Quantity]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d020f8fa-89b9-4a50-a054-50a56ca3a338
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Admin\OneDrive\Documents\Sanofi\Round 1 Data 29.xlsx"), null, true),
+				    Sales_Sheet = Source{[Item="Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country", type text}, {"Product", type text}, {"Customer_ID", Int64.Type}, {"Date", type date}, {"Purchase type", type text}, {"Price", Currency.Type}, {"Quantity", Int64.Type}, {"Transaction status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+role India
+	modelPermission: read
+
+	tablePermission CountryRegion = [Country] == "India"
+
+	annotation PBI_Id = dd90a27986a6481f93b2a2d4d88fd49d
+

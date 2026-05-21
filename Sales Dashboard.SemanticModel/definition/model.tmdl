@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["CountryRegion","Customers","ProductCategory","Sales","Measure"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_0cf22d7f-fec0-4977-876e-6e5a7c083721
+ref table CountryRegion
+ref table Customers
+ref table ProductCategory
+ref table Sales
+ref table Measure
+ref table 'Calendar Table'
+ref table LocalDateTable_13570dcc-e0ba-433a-a2eb-466ea1895948
+
+ref role India
+
+ref cultureInfo en-US
+

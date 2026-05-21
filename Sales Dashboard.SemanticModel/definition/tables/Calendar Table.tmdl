@@ -1,0 +1,77 @@
+table 'Calendar Table'
+	lineageTag: f9b09011-db3d-4535-bbfb-4aee32e60fc4
+
+	column Date
+		formatString: Short Date
+		lineageTag: e72800c3-b155-4b68-b70e-377fa6f05401
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: c6ac1955-2dff-4c81-aa68-167dc48823d3
+			defaultHierarchy: LocalDateTable_13570dcc-e0ba-433a-a2eb-466ea1895948.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year = Format('Calendar Table'[Date],"YYYY")
+		lineageTag: 732383e7-922d-4037-955a-2791dd51e707
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name' = Format('Calendar Table'[Date],"MMM")
+		lineageTag: 59c29162-c00a-4f32-9cf7-464ee6972635
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month-Num = Format('Calendar Table'[Date],"MM")
+		lineageTag: 3d3f7205-6914-455f-babc-440a009367e3
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month-Year = Format('Calendar Table'[Date],"MMM-YYYY")
+		lineageTag: 4bb78ba9-14bd-4897-a884-5bd5e4548dbd
+		summarizeBy: none
+		sortByColumn: 'Sorting Monthwise'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sorting Monthwise' = 'Calendar Table'[Year]*100+'Calendar Table'[Month-Num]
+		lineageTag: 249af991-4d88-4d6e-82c5-53b5a63205e3
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column QuarterNum = Format('Calendar Table'[Date],"Q")
+		lineageTag: 9da5d991-76d2-4088-8810-e7953e62af32
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter-Year = "Q"&'Calendar Table'[QuarterNum]&"-"&'Calendar Table'[Year]
+		lineageTag: a79cdaf9-451b-4674-93db-82e3001625b6
+		summarizeBy: none
+		sortByColumn: 'Sorting Quarterwise'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sorting Quarterwise' = 'Calendar Table'[Year]*100+'Calendar Table'[QuarterNum]
+		lineageTag: fb7dbfc2-3ed8-4085-a49c-01aa1b8557d9
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Calendar Table' = calculated
+		mode: import
+		source = CALENDAR(min(Sales[Date]),MAX(Sales[Date]))
+
+	annotation PBI_Id = 86f1c2aea6694f24b46fa5915868ae23
+

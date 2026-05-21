@@ -1,0 +1,23 @@
+relationship b8c59cf6-af0e-4b8e-b6ee-fa465085dada
+	fromColumn: Sales.Customer_ID
+	toColumn: Customers.'Customer ID'
+
+relationship 1b3810a3-57b3-4d83-8b0f-e6a4b2be4cfd
+	fromColumn: Sales.Country
+	toColumn: CountryRegion.Country
+
+relationship 085b7058-c8fa-4548-b8f9-8139322948e1
+	fromColumn: Sales.Product
+	toColumn: ProductCategory.Product
+
+relationship c6ac1955-2dff-4c81-aa68-167dc48823d3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Calendar Table'.Date
+	toColumn: LocalDateTable_13570dcc-e0ba-433a-a2eb-466ea1895948.Date
+
+relationship 7e149102-502c-4a43-a0e2-a5b3b4092299
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: Sales.Date
+	toColumn: 'Calendar Table'.Date
+

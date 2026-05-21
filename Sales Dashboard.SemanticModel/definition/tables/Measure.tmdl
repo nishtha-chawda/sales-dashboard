@@ -1,0 +1,158 @@
+table Measure
+	lineageTag: 794a8397-1abd-41b7-ad5a-17188b15292b
+
+	measure 'Customer Count' = DISTINCTCOUNT(Customers[Customer ID])
+		formatString: 0
+		lineageTag: f1509d43-eb9a-4471-8381-8009e2aefe09
+
+	measure 'Previous Year' = CALCULATE(sum(Sales[Total Sales]),DATEADD('Calendar Table'[Year]-1))
+		lineageTag: a4bb05d3-2a87-4cf0-ac4f-564fb37cba39
+
+	measure 'Offline Type' = CALCULATE(COUNT(Sales[Purchase type]),Sales[Purchase type]="Offline")
+		formatString: 0
+		lineageTag: 663ac124-7c13-4353-8868-5f3c766f7401
+
+	measure 'Online Type' = CALCULATE(COUNT(Sales[Purchase type]),Sales[Purchase type]="Online")
+		formatString: 0
+		lineageTag: b4812321-21bf-43e3-98e6-b19d749c58ba
+
+	measure 'Previous year sales' = CALCULATE([TotalSales],SAMEPERIODLASTYEAR('Calendar Table'[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 882c7e55-e574-4b10-b46e-0307e8333b8b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Totalsales = SUMX(Sales,Sales[Price]*Sales[Quantity])
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: b34a8984-07c3-419f-839d-48c487e38581
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure YTD = CALCULATE([Totalsales],DATESYTD('Calendar Table'[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: df622fa8-dd95-4ed1-98f7-e9ff074bfd35
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure MTD = CALCULATE([Totalsales],DATESMTD('Calendar Table'[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 1fe91da2-6524-47f3-a5e5-7cb049df0893
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure QTD = CALCULATE([Totalsales],DATESQTD('Calendar Table'[Date]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 42ee3c28-df5e-4608-b8f6-5e38a9cd9d77
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Running Total' = CALCULATE([Totalsales],FILTER(ALL('Calendar Table'),'Calendar Table'[Date]<=max('Calendar Table'[Date])))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 13f3b6ae-7cd0-43d9-a514-455c17e48c36
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure YOY = [Totalsales]-[Previous year sales]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d949d1af-d9d9-4bc7-9d3e-11c7c796062b
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'YOY %' = DIVIDE( ([Totalsales]-[Previous year sales]),[Previous year sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 19f30916-903e-4c67-b773-a9fbfd79f02b
+
+	measure 'Previous Month sales' = CALCULATE([Totalsales],DATEADD('Calendar Table'[Date],-1,MONTH))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bbbe3010-655f-4633-955f-67d74d247380
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure MOM = [Totalsales]-[Previous Month sales]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 7221d38e-1a59-410d-87f1-ebf9110b05b7
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure MOM% = DIVIDE(([Totalsales]-[Previous Month sales]),[Previous Month sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: dc7b1e17-1847-4819-a527-11c087d77f4c
+
+	measure 'Previous Day sales' = CALCULATE([Totalsales],DATEADD('Calendar Table'[Date],-1,DAY))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 6bfb6ff8-70d3-447f-a434-3b4f2fa4abff
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure DOD = [Totalsales]-[Previous Day sales]
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 39fa5a02-61a2-4f53-bf0e-c724b30e76ca
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'DOD %' = DIVIDE([DOD],[Previous Day sales])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e519de3f-100c-4652-8636-c4da390a4406
+
+	measure 'All(Total Sales)' = CALCULATE([Totalsales],ALL(CountryRegion))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: bd917b0b-02af-4e3b-95b8-88d5dbdca58f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Sales% = DIVIDE([Totalsales],[All(Total Sales)])
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 291ed841-c3fc-43da-80b0-ebb284d1a4ec
+
+	measure 'All(Total Sales)Category' = CALCULATE([Totalsales],ALL(ProductCategory))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4c0080a8-5164-48fd-8991-1af07afa896e
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure Sales%Category = DIVIDE([Totalsales],[All(Total Sales)Category])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 22e99415-a42f-4877-bcf1-45e1bd79de18
+
+	measure 'All(Total Sales)Customer' = CALCULATE([Totalsales],ALL(Customers))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 3b8915d5-a1df-4373-a1bc-e437d75c8a06
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales % Customer' = DIVIDE([Totalsales],[All(Total Sales)Customer])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e91f5d69-e93d-4136-b8ae-a15d4d19912d
+
+	measure 'All(Total Sales)Purchase type' = CALCULATE([Totalsales],ALL(Sales[Purchase type]))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 9794995c-cfc8-4896-b8da-6364b7190609
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales%Purchase Type' = DIVIDE([Totalsales],[All(Total Sales)Purchase type])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 32b3c2bd-6406-4ef9-93ce-0d3c574a2e04
+
+	measure 'All(Total Sales)Transaction Status' = CALCULATE([Totalsales],ALL(Sales))
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d10d0a73-6eeb-4232-a604-08d1d18a4ff2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Sales%Transaction Status' = DIVIDE([Totalsales],[All(Total Sales)Transaction Status])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: da2e3d4f-fbce-4f2c-b7a2-2de5a4a623d2
+
+	partition Measure = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
