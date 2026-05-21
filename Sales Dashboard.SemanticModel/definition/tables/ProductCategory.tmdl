@@ -21,7 +21,7 @@ table ProductCategory
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents("C:\Users\Admin\OneDrive\Documents\Sanofi\Round 1 Data 29.xlsx"), null, true),
+				    Source = Excel.Workbook(File.Contents("C:\Users\Admin\OneDrive\Documents\sales-dashboard\sales-data.xlsx"), null, true),
 				    ProductCategory_Sheet = Source{[Item="ProductCategory",Kind="Sheet"]}[Data],
 				    #"Changed Type" = Table.TransformColumnTypes(ProductCategory_Sheet,{{"Column1", type text}, {"Column2", type text}}),
 				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
